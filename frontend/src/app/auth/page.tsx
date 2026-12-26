@@ -1,28 +1,28 @@
 "use client";
 
-import { useSearchParams } from "next/navigation";
-import { SignIn, SignUp } from "@clerk/nextjs";
-import Link from "next/link";
+import { useSearchParams } from "react-router-dom";
+import { SignIn, SignUp } from "@clerk/clerk-react";
+import { Link } from "react-router-dom";
 import { ArrowLeft, RefreshCw } from "lucide-react";
 import { Suspense } from "react";
 
 function AuthContent() {
-  const searchParams = useSearchParams();
+  const [searchParams] = useSearchParams();
   const tab = searchParams.get("tab");
 
   return (
     <div className="flex flex-col items-center">
       <Link
-        href="/"
+        to="/"
         className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 hover:text-indigo-600 transition-colors mb-6"
       >
         <ArrowLeft className="h-3.5 w-3.5" />
         Back to Home
       </Link>
       {tab === "register" ? (
-        <SignUp routing="hash" signInUrl="/auth" />
+        <SignUp routing="hash" signInUrl="/auth" forceRedirectUrl="/dashboard" />
       ) : (
-        <SignIn routing="hash" signUpUrl="/auth?tab=register" />
+        <SignIn routing="hash" signUpUrl="/auth?tab=register" forceRedirectUrl="/dashboard" />
       )}
     </div>
   );

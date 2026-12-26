@@ -1,9 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Link from "next/link";
+import { Link } from "react-router-dom";
 import { Plus, RefreshCw, Bell, ShieldCheck, Menu, X as CloseIcon, LayoutDashboard, ShoppingBag } from "lucide-react";
-import { Show, SignInButton, SignUpButton, UserButton } from "@clerk/nextjs";
+import { SignedIn, SignedOut, SignInButton, SignUpButton, UserButton } from "@clerk/clerk-react";
 import { useAuth } from "@/lib/auth";
 
 interface Notification {
@@ -15,7 +15,7 @@ interface Notification {
 }
 
 const ADMIN_EMAILS = [
-  (process.env.NEXT_PUBLIC_ADMIN_EMAIL || "").toLowerCase(),
+  (import.meta.env.VITE_ADMIN_EMAIL || import.meta.env.NEXT_PUBLIC_ADMIN_EMAIL || "").toLowerCase(),
   "darshan.rajput369@gmail.com",
   "jaiminkansagara388@gmail.com"
 ].filter(Boolean);
@@ -42,10 +42,15 @@ export default function Navbar() {
   };
 
   useEffect(() => {
+    if (!user) {
+      setNotifications([]);
+      setUnreadCount(0);
+      return;
+    }
     fetchNotifications();
     const interval = setInterval(fetchNotifications, 45000);
     return () => clearInterval(interval);
-  }, []);
+  }, [user]);
 
   const markAsRead = async (id: string) => {
     try {
@@ -94,7 +99,7 @@ export default function Navbar() {
             {mobileMenuOpen ? <CloseIcon className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
 
-          <Link href="/" className="flex items-center gap-2 group shrink-0">
+          <Link to="/" className="flex items-center gap-2 group shrink-0">
             <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-gradient-to-tr from-indigo-600 to-blue-600 text-white shadow-sm shadow-indigo-200 group-hover:scale-105 transition-transform">
               <svg
                 viewBox="0 0 24 24"
@@ -110,16 +115,16 @@ export default function Navbar() {
               SwapSphere
             </span>
           </Link>
-          <Show when="signed-in">
+          <SignedIn>
             <nav className="hidden md:flex items-center gap-5">
               <Link
-                href="/dashboard"
+                to="/dashboard"
                 className="text-xs font-medium text-slate-600 hover:text-indigo-600 transition-colors"
               >
                 Marketplace
               </Link>
               <Link
-                href="/swaps"
+                to="/swaps"
                 className="flex items-center gap-1.5 text-xs font-medium text-slate-600 hover:text-indigo-600 transition-colors"
               >
                 <RefreshCw className="h-3 w-3" />
@@ -127,7 +132,7 @@ export default function Navbar() {
               </Link>
               {isAdmin && (
                 <Link
-                  href="/admin"
+                  to="/admin"
                   className="flex items-center gap-1.5 text-xs font-semibold text-indigo-600 hover:text-indigo-700 transition-colors bg-indigo-50 px-2.5 py-1 rounded-lg"
                 >
                   <ShieldCheck className="h-3.5 w-3.5" />
@@ -135,15 +140,15 @@ export default function Navbar() {
                 </Link>
               )}
             </nav>
-          </Show>
+          </SignedIn>
         </div>
 
         {/* Right side */}
         <div className="flex items-center gap-2 sm:gap-3">
-          <Show when="signed-in">
+          <SignedIn>
             <>
               <Link
-                href="/items/new"
+                to="/items/new"
                 className="flex items-center gap-1.5 rounded-lg bg-indigo-600 px-2.5 sm:px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-indigo-700 hover:shadow-md hover:shadow-indigo-200/50 transition-all active:scale-[0.98]"
               >
                 <Plus className="h-3.5 w-3.5" />
@@ -223,8 +228,8 @@ export default function Navbar() {
                 <UserButton />
               </div>
             </>
-          </Show>
-          <Show when="signed-out">
+          </SignedIn>
+          <SignedOut>
             <div className="flex items-center gap-2 sm:gap-3">
               <SignInButton mode="modal" forceRedirectUrl="/dashboard">
                 <button className="text-xs font-semibold text-slate-600 hover:text-slate-900 transition-colors cursor-pointer px-2 sm:px-3 py-1.5">
@@ -237,16 +242,16 @@ export default function Navbar() {
                 </button>
               </SignUpButton>
             </div>
-          </Show>
+          </SignedOut>
         </div>
       </div>
 
       {/* Mobile Navigation Drawer */}
       {mobileMenuOpen && (
         <div className="md:hidden border-b border-slate-200 bg-white/95 backdrop-blur-md px-4 py-3 space-y-2 animate-in slide-in-from-top-2 duration-200">
-          <Show when="signed-in">
+          <SignedIn>
             <Link
-              href="/dashboard"
+              to="/dashboard"
               onClick={() => setMobileMenuOpen(false)}
               className="flex items-center gap-2 px-3 py-2 text-xs font-semibold text-slate-700 rounded-xl hover:bg-slate-50"
             >
@@ -254,7 +259,7 @@ export default function Navbar() {
               Marketplace
             </Link>
             <Link
-              href="/swaps"
+              to="/swaps"
               onClick={() => setMobileMenuOpen(false)}
               className="flex items-center gap-2 px-3 py-2 text-xs font-semibold text-slate-700 rounded-xl hover:bg-slate-50"
             >
@@ -263,7 +268,7 @@ export default function Navbar() {
             </Link>
             {isAdmin && (
               <Link
-                href="/admin"
+                to="/admin"
                 onClick={() => setMobileMenuOpen(false)}
                 className="flex items-center gap-2 px-3 py-2 text-xs font-semibold text-indigo-600 bg-indigo-50 rounded-xl"
               >
@@ -271,7 +276,7 @@ export default function Navbar() {
                 Admin Business Control Center
               </Link>
             )}
-          </Show>
+          </SignedIn>
         </div>
       )}
     </header>

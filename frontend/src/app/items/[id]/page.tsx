@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useState, use } from "react";
-import { useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
+import { useNavigate, useParams, Link } from "react-router-dom";
 import { useAuth } from "@/lib/auth";
 import Navbar from "@/components/Navbar";
 import SwapModal from "@/components/SwapModal";
@@ -20,7 +20,6 @@ import {
   CheckCircle2,
   Ticket
 } from "lucide-react";
-import Link from "next/link";
 import FadeUp from "@/components/FadeUp";
 
 interface Profile {
@@ -48,10 +47,6 @@ interface Item {
   voucher_value?: number | null;
 }
 
-interface PageProps {
-  params: Promise<{ id: string }>;
-}
-
 const RAZORPAY_SCRIPT_URL = "https://checkout.razorpay.com/v1/checkout.js";
 let _scriptPromise: Promise<any> | null = null;
 
@@ -77,10 +72,10 @@ function loadRazorpay(): Promise<any> {
   return _scriptPromise;
 }
 
-export default function ItemDetail({ params }: PageProps) {
-  const router = useRouter();
+export default function ItemDetail() {
+  const navigate = useNavigate();
   const { user, profile, loading: authLoading } = useAuth();
-  const { id } = use(params);
+  const { id } = useParams<{ id: string }>();
 
   const [item, setItem] = useState<Item | null>(null);
   const [loading, setLoading] = useState(true);
@@ -98,9 +93,9 @@ export default function ItemDetail({ params }: PageProps) {
   // Authentication guard
   useEffect(() => {
     if (!authLoading && !user) {
-      router.push("/auth");
+      navigate("/auth");
     }
-  }, [user, authLoading, router]);
+  }, [user, authLoading, navigate]);
 
   const fetchItemDetails = async () => {
     setLoading(true);
@@ -143,7 +138,7 @@ export default function ItemDetail({ params }: PageProps) {
         throw new Error(errorData.error || "Failed to delete item.");
       }
 
-      router.push("/dashboard");
+      navigate("/dashboard");
     } catch (err: any) {
       console.error("Error deleting item:", err);
       setError("Failed to delete item listing: " + err.message);
@@ -153,7 +148,7 @@ export default function ItemDetail({ params }: PageProps) {
 
   const handleSwapSuccess = (swapRequestId: string) => {
     setIsSwapModalOpen(false);
-    router.push(`/swaps/${swapRequestId}`);
+    navigate(`/swaps/${swapRequestId}`);
   };
 
   // Get price (use user's custom price if set, else fall back to dynamic keywords)
@@ -280,7 +275,7 @@ export default function ItemDetail({ params }: PageProps) {
         <main className="flex-1 flex flex-col items-center justify-center p-6 text-center max-w-md mx-auto">
           <AlertCircle className="h-10 w-10 text-red-600 mb-3 stroke-[1.5]" />
           <p className="text-sm font-semibold text-slate-700">{error || "Item not found"}</p>
-          <Link href="/dashboard" className="mt-4 rounded-xl bg-white border border-slate-200 px-4 py-2.5 text-xs font-semibold text-slate-800 hover:bg-slate-50 transition-colors shadow-2xs">
+          <Link to="/dashboard" className="mt-4 rounded-xl bg-white border border-slate-200 px-4 py-2.5 text-xs font-semibold text-slate-800 hover:bg-slate-50 transition-colors shadow-2xs">
             Back to Marketplace
           </Link>
         </main>
@@ -300,7 +295,7 @@ export default function ItemDetail({ params }: PageProps) {
       <main className="flex-1 mx-auto max-w-4xl px-4 py-10 sm:px-6 w-full">
         {/* Back Link */}
         <Link
-          href="/dashboard"
+          to="/dashboard"
           className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 hover:text-indigo-600 transition-colors mb-6"
         >
           <ArrowLeft className="h-3.5 w-3.5" />

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useRouter } from "next/navigation";
+import { useNavigate } from "react-router-dom";
 import { useAuth } from "@/lib/auth";
 import Navbar from "@/components/Navbar";
 import {
@@ -49,7 +49,7 @@ import { UserDetailDrawer, UserDetail } from "@/components/admin/UserDetailDrawe
 import { VoucherDetailDrawer, VoucherDetail } from "@/components/admin/VoucherDetailDrawer";
 
 const ADMIN_EMAILS = [
-  (process.env.NEXT_PUBLIC_ADMIN_EMAIL || "").toLowerCase(),
+  (import.meta.env.VITE_ADMIN_EMAIL || import.meta.env.NEXT_PUBLIC_ADMIN_EMAIL || "").toLowerCase(),
   "darshan.rajput369@gmail.com",
   "jaiminkansagara388@gmail.com"
 ].filter(Boolean);
@@ -78,7 +78,7 @@ type TabId = (typeof SIDEBAR_ITEMS)[number]["id"];
 
 export default function AdminPage() {
   const { user, loading: authLoading } = useAuth();
-  const router = useRouter();
+  const navigate = useNavigate();
   const [activeTab, setActiveTab] = useState<TabId>("dashboard");
   const [data, setData] = useState<any>(null);
   const [loading, setLoading] = useState(true);
@@ -115,12 +115,12 @@ export default function AdminPage() {
   useEffect(() => {
     if (!authLoading) {
       if (!user) {
-        router.push("/auth");
+        navigate("/auth");
       } else if (!isUserAdmin) {
-        router.push("/dashboard");
+        navigate("/dashboard");
       }
     }
-  }, [user, authLoading, router, isUserAdmin]);
+  }, [user, authLoading, navigate, isUserAdmin]);
 
   // Data fetcher
   const fetchAdminData = async (isInitial = false) => {

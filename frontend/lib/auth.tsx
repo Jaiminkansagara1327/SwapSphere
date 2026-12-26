@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo } from "react";
-import { useUser, useAuth as useClerkAuth } from "@clerk/nextjs";
+import { useUser, useAuth as useClerkAuth } from "@clerk/clerk-react";
 
 export function useAuth() {
   const { user, isLoaded } = useUser();

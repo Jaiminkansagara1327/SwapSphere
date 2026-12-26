@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { Link } from "react-router-dom";
 import { Tag, Ticket, Clock, ArrowUpDown } from "lucide-react";
 
 export interface Item {
@@ -114,7 +114,7 @@ export default function ItemCard({ item }: ItemCardProps) {
 
         {/* Title */}
         <h3 className="font-heading text-sm font-bold text-slate-900 leading-snug line-clamp-1 group-hover:text-indigo-600 transition-colors">
-          <Link href={`/items/${item.id}`}>
+          <Link to={`/items/${item.id}`}>
             <span className="absolute inset-0" />
             {item.title}
           </Link>

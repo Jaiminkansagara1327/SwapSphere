@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { useAuth } from "@/lib/auth";
 import { X, RefreshCw, AlertCircle, Plus } from "lucide-react";
-import Link from "next/link";
+import { Link } from "react-router-dom";
 
 interface Item {
   id: string;
@@ -145,7 +145,7 @@ export default function SwapModal({
           <div className="flex flex-col items-center text-center py-6 border border-dashed border-slate-200 rounded-xl mb-6 bg-slate-50">
             <p className="text-xs text-slate-500 mb-3">You don&apos;t have any active coupons available to trade.</p>
             <Link
-              href="/items/new"
+              to="/items/new"
               onClick={onClose}
               className="flex items-center gap-1.5 text-xs font-semibold bg-indigo-600 text-white px-3.5 py-2 rounded-xl shadow-xs transition-all hover:bg-indigo-700"
             >

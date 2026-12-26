@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useRouter } from "next/navigation";
+import { useNavigate } from "react-router-dom";
 import { useAuth } from "@/lib/auth";
 import Navbar from "@/components/Navbar";
 import ItemCard, { Item } from "@/components/ItemCard";
@@ -10,7 +10,7 @@ import { RefreshCw, Search, Tag, AlertCircle, LayoutGrid, User as UserIcon, Slid
 const CATEGORIES = ["All","Electronics","Books","Fashion","Home","Games","Sports","Other"];
 
 export default function Dashboard() {
-  const router = useRouter();
+  const navigate = useNavigate();
   const { user, loading: authLoading } = useAuth();
 
   const [activeTab, setActiveTab] = useState<"marketplace" | "my-listings">("marketplace");
@@ -29,8 +29,8 @@ export default function Dashboard() {
   const [showFilters, setShowFilters] = useState(false);
 
   useEffect(() => {
-    if (!authLoading && !user) router.push("/auth");
-  }, [user, authLoading, router]);
+    if (!authLoading && !user) navigate("/auth");
+  }, [user, authLoading, navigate]);
 
   const fetchMarketplaceItems = async (
     cat = selectedCategory,

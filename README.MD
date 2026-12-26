@@ -20,30 +20,24 @@
 * 🛠️ Admin dashboard & management
 * 📊 Marketplace analytics
 
-## 🛠️ Tech Stack
+## 🛠️ Tech Stack (MERN)
 
-* **Next.js 16**
-* **React 19**
-* **TypeScript**
-* **Tailwind CSS 4**
-* **MongoDB**
-* **Prisma ORM**
-* **Clerk Authentication**
-* **Zustand**
-* **Axios**
-* **Framer Motion**
-* **Recharts**
-* **Lucide React**
-* **Vercel**
+* **MongoDB** + **Mongoose**
+* **Express.js** (Node.js REST API)
+* **React 19** + **Vite** + **React Router**
+* **TypeScript** & **Tailwind CSS 4**
+* **Clerk Authentication** (`@clerk/express` + `@clerk/clerk-react`)
+* **Zustand**, **Axios**, **Framer Motion**, **Recharts**, **Lucide React**
+* **Cloudinary** (Image uploads)
 
 ## 🏗️ Architecture
 
 ```text
-Next.js + React
+React + Vite SPA (frontend/)
+      ↓  (/api proxy)
+Express.js REST API (backend/)
       ↓
-Next.js API
-      ↓
-Prisma ORM
+Mongoose ODM
       ↓
 MongoDB
 ```

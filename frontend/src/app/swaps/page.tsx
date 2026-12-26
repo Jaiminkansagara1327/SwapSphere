@@ -1,12 +1,12 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useRouter } from "next/navigation";
+import { useNavigate } from "react-router-dom";
 import { useAuth } from "@/lib/auth";
 import Navbar from "@/components/Navbar";
 import FadeUp from "@/components/FadeUp";
 import { RefreshCw, MessageSquare, ArrowRightLeft, AlertCircle, Calendar, Tag } from "lucide-react";
-import Link from "next/link";
+import { Link } from "react-router-dom";
 
 interface Profile {
   username: string;
@@ -42,7 +42,7 @@ const STATUS_STYLES: Record<string, { bg: string; text: string; border: string }
 };
 
 export default function SwapsDashboard() {
-  const router = useRouter();
+  const navigate = useNavigate();
   const { user, loading: authLoading } = useAuth();
 
   const [swaps, setSwaps] = useState<SwapRequest[]>([]);
@@ -51,8 +51,8 @@ export default function SwapsDashboard() {
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    if (!authLoading && !user) router.push("/auth");
-  }, [user, authLoading, router]);
+    if (!authLoading && !user) navigate("/auth");
+  }, [user, authLoading, navigate]);
 
   const fetchSwaps = async () => {
     if (!user) return;
@@ -234,7 +234,7 @@ export default function SwapsDashboard() {
 
                       {/* Action */}
                       <Link
-                        href={`/swaps/${swap.id}`}
+                        to={`/swaps/${swap.id}`}
                         className="shrink-0 inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 px-4 py-2.5 text-xs font-semibold text-white hover:bg-indigo-700 transition-all shadow-sm shadow-indigo-200"
                       >
                         <MessageSquare className="h-3.5 w-3.5" />

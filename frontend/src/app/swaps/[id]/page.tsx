@@ -1,14 +1,13 @@
 "use client";
 
-import { useEffect, useState, use } from "react";
-import { useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
+import { useNavigate, useParams, Link } from "react-router-dom";
 import { useAuth } from "@/lib/auth";
 import Navbar from "@/components/Navbar";
 import ChatWindow from "@/components/ChatWindow";
 import { RefreshCw, AlertCircle, ArrowLeft, Check, X, ShieldAlert, Sparkles, Star, CheckCircle2 } from "lucide-react";
 import EscrowPanel from "@/components/EscrowPanel";
 import ReviewModal from "@/components/ReviewModal";
-import Link from "next/link";
 
 interface Profile {
   id: string;
@@ -42,14 +41,10 @@ interface SwapRequest {
   receiver_item: ItemDetails;
 }
 
-interface PageProps {
-  params: Promise<{ id: string }>;
-}
-
-export default function SwapNegotiation({ params }: PageProps) {
-  const router = useRouter();
+export default function SwapNegotiation() {
+  const navigate = useNavigate();
   const { user, loading: authLoading } = useAuth();
-  const { id } = use(params);
+  const { id } = useParams<{ id: string }>();
 
   const [swap, setSwap] = useState<SwapRequest | null>(null);
   const [loading, setLoading] = useState(true);
@@ -60,9 +55,9 @@ export default function SwapNegotiation({ params }: PageProps) {
   // Authentication Guard
   useEffect(() => {
     if (!authLoading && !user) {
-      router.push("/auth");
+      navigate("/auth");
     }
-  }, [user, authLoading, router]);
+  }, [user, authLoading, navigate]);
 
   const fetchSwapDetails = async () => {
     if (!user || !id) return;
@@ -133,7 +128,7 @@ export default function SwapNegotiation({ params }: PageProps) {
         <main className="flex-1 flex flex-col items-center justify-center p-6 text-center max-w-md mx-auto">
           <AlertCircle className="h-10 w-10 text-red-600 mb-3" />
           <p className="text-sm font-semibold text-slate-700">{error || "Negotiation details not found"}</p>
-          <Link href="/swaps" className="mt-4 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 px-4 py-2.5 text-xs font-semibold text-slate-800 shadow-2xs">
+          <Link to="/swaps" className="mt-4 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 px-4 py-2.5 text-xs font-semibold text-slate-800 shadow-2xs">
             Back to My Swaps
           </Link>
         </main>
@@ -166,7 +161,7 @@ export default function SwapNegotiation({ params }: PageProps) {
       <main className="flex-1 mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8 w-full z-10">
         {/* Back link */}
         <Link
-          href="/swaps"
+          to="/swaps"
           className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 hover:text-indigo-600 transition-colors mb-6"
         >
           <ArrowLeft className="h-3.5 w-3.5" />

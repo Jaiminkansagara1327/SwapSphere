@@ -1,11 +1,11 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useRouter } from "next/navigation";
+import { useNavigate } from "react-router-dom";
 import { useAuth } from "@/lib/auth";
 import Navbar from "@/components/Navbar";
 import { Upload, AlertCircle, RefreshCw, ArrowLeft, ShieldCheck } from "lucide-react";
-import Link from "next/link";
+import { Link } from "react-router-dom";
 
 const CATEGORIES = ["Electronics", "Books", "Fashion", "Home", "Games", "Sports", "Other"];
 const CONDITIONS = ["New", "Like New", "Good", "Fair", "Poor"];
@@ -22,7 +22,7 @@ const inputCls =
   "w-full rounded-xl bg-white border border-slate-200 px-4 py-2.5 text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600 transition-all shadow-2xs";
 
 export default function NewItem() {
-  const router = useRouter();
+  const navigate = useNavigate();
   const { user, loading: authLoading } = useAuth();
 
   const [title, setTitle] = useState("");
@@ -43,8 +43,8 @@ export default function NewItem() {
   const [voucherValue, setVoucherValue] = useState("");
 
   useEffect(() => {
-    if (!authLoading && !user) router.push("/auth");
-  }, [user, authLoading, router]);
+    if (!authLoading && !user) navigate("/auth");
+  }, [user, authLoading, navigate]);
 
   // Clean up object URL on unmount to prevent memory leaks
   useEffect(() => {
@@ -181,7 +181,7 @@ export default function NewItem() {
         throw new Error(errData.error || "Failed to create listing.");
       }
 
-      router.push("/dashboard");
+      navigate("/dashboard");
     } catch (err: any) {
       setError(err.message || "Failed to create listing. Please try again.");
     } finally {
@@ -212,7 +212,7 @@ export default function NewItem() {
         {/* ── Page header */}
         <div className="pb-6 border-b border-slate-200/80">
           <Link
-            href="/dashboard"
+            to="/dashboard"
             className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 hover:text-indigo-600 transition-colors mb-4"
           >
             <ArrowLeft className="h-3.5 w-3.5" />

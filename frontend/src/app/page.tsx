@@ -1,8 +1,8 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { Link } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { useAuth } from "@/lib/auth";
 import ScrollVelocity from "@/components/ScrollVelocity";
 import BlurReveal from "@/components/BlurReveal";
@@ -26,7 +26,7 @@ import {
   Users,
   Percent
 } from "lucide-react";
-import { Show, SignInButton, SignUpButton } from "@clerk/nextjs";
+import { SignedIn, SignedOut, SignInButton, SignUpButton } from "@clerk/clerk-react";
 
 const TICKER_TEXT =
   "Electronics · Amazon Pay · Netflix · Flipkart · Starbucks · Spotify · Gaming Keys · Myntra · Travel Vouchers · Gift Cards";
@@ -123,7 +123,7 @@ function LandingNavbar() {
       <div className="mx-auto flex h-14 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         {/* Logo */}
         <div className="flex items-center gap-8">
-          <Link href="/" className="flex items-center gap-2.5 group">
+          <Link to="/" className="flex items-center gap-2.5 group">
             <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-gradient-to-tr from-indigo-600 to-blue-600 text-white shadow-sm shadow-indigo-200 group-hover:scale-105 transition-transform">
               <svg
                 viewBox="0 0 24 24"
@@ -143,16 +143,16 @@ function LandingNavbar() {
 
         {/* Right side navigation triggers */}
         <div className="flex items-center gap-3">
-          <Show when="signed-in">
+          <SignedIn>
             <Link
-              href="/dashboard"
+              to="/dashboard"
               className="inline-flex items-center gap-1.5 rounded-lg bg-indigo-600 px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-indigo-700 transition-all active:scale-[0.98] shadow-sm shadow-indigo-200"
             >
               Go to Dashboard
               <ArrowRight className="h-3.5 w-3.5" />
             </Link>
-          </Show>
-          <Show when="signed-out">
+          </SignedIn>
+          <SignedOut>
             <div className="flex items-center gap-3">
               <SignInButton mode="modal" forceRedirectUrl="/dashboard">
                 <button className="text-xs font-semibold text-slate-600 hover:text-slate-900 transition-colors cursor-pointer px-3 py-1.5">
@@ -165,7 +165,7 @@ function LandingNavbar() {
                 </button>
               </SignUpButton>
             </div>
-          </Show>
+          </SignedOut>
         </div>
       </div>
     </header>
@@ -317,14 +317,14 @@ function FaqItem({ question, answer }: { question: string; answer: string }) {
 }
 
 export default function Home() {
-  const router = useRouter();
+  const navigate = useNavigate();
   const { user, loading } = useAuth();
 
   useEffect(() => {
     if (!loading && user) {
-      router.push("/dashboard");
+      navigate("/dashboard");
     }
-  }, [user, loading, router]);
+  }, [user, loading, navigate]);
 
   return (
     <div className="flex flex-col min-h-screen bg-slate-50 text-slate-900 overflow-x-hidden relative">
@@ -374,7 +374,7 @@ export default function Home() {
                   </button>
                 </SignUpButton>
                 <Link
-                  href="/dashboard"
+                  to="/dashboard"
                   className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-white border border-slate-200 px-6 py-3.5 text-sm font-semibold text-slate-700 hover:bg-slate-50 transition-all shadow-2xs"
                 >
                   Explore Marketplace
@@ -485,7 +485,7 @@ export default function Home() {
                 </h2>
               </div>
               <Link
-                href="/dashboard"
+                to="/dashboard"
                 className="mt-4 md:mt-0 inline-flex items-center gap-1.5 text-xs font-bold text-indigo-600 hover:text-indigo-700"
               >
                 View all listings
